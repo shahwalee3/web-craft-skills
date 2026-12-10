@@ -349,7 +349,7 @@ def shell(page, main, v):
   <div><a class="brand" href="/" aria-label="%(name)s, home">%(logo)s<b>%(name)s</b></a><p style="margin-top:16px">One line about who you are and what you do.</p></div>
   <div><h2>Services</h2>%(svc)s</div>
   <div><h2>Site</h2><a href="/">Home</a><a href="/services">All services</a><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></div>
-  <div><h2>Contact</h2><a href="mailto:%(email)s">%(email)s</a>%(profiles)s<p style="margin-top:10px">Karachi, Pakistan (UTC+5). Replies usually the same day.</p></div>
+  <div><h2>Contact</h2><a href="mailto:%(email)s">%(email)s</a>%(profiles)s<p style="margin-top:10px">Where you are and how fast you reply.</p></div>
  </div>
  <div class="fine"><span>&copy; %(year)s %(name)s. All rights reserved.</span><span>The particles on this site are simulated in Rust.</span></div>
 </footer>
