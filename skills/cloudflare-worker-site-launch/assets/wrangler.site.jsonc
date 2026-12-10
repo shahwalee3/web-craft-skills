@@ -1,0 +1,22 @@
+{
+	// example.com: static pages from ./site plus the contact form backend in src/worker.js.
+	// Pages are built by: python tools/build_site.py   (commit ./site and tools/page-dates.json with the change)
+	// Deploys run from GitHub Actions on every push to main (.github/workflows/deploy.yml).
+	// Do not hand-run wrangler deploy: push instead.
+	"name": "my-site",
+	"main": "src/worker.js",
+	"compatibility_date": "2026-11-01",
+	"assets": { "directory": "./site", "binding": "ASSETS", "html_handling": "drop-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+	// The only public address is the domain. www is sent to the root by a zone redirect rule.
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [{ "pattern": "example.com", "custom_domain": true }],
+	"observability": { "enabled": true },
+	"d1_databases": [{ "binding": "DB", "database_name": "my-site", "database_id": "<your-d1-database-id>" }],
+	"send_email": [{ "name": "EMAIL", "remote": true }],
+	"vars": {
+		// Where a new message is sent, and the address both emails come from (a real, watched mailbox).
+		"LEAD_TO": "hello@example.com",
+		"MAIL_FROM": "hello@example.com"
+	}
+}

@@ -1,0 +1,38 @@
+name: Deploy site
+
+# Every push to main deploys the Worker (static pages in ./site plus src/worker.js).
+# The pages are built on the developer's machine (python tools/build_site.py) and committed,
+# so this job only uploads what is in the repository.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "src/**"
+      - "wrangler.site.jsonc"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse a preview build
+        run: |
+          if grep -q "^Disallow: /$" site/robots.txt; then echo "site/ holds a preview build (robots.txt blocks everything). Run: python tools/build_site.py"; exit 1; fi
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          # Pinned: the action's default wrangler is older and ignores site/_headers for Worker assets,
+          # which silently drops the security headers and the Markdown canonical headers.
+          wranglerVersion: "4.74.0"
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.site.jsonc
